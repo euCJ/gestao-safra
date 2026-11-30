@@ -1,0 +1,24 @@
+{
+  "name": "gestao-safra",
+  "type": "module",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Landing do Gestão Safra: ERP para loja agropecuária, fazenda e piscicultura.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:raiz": "astro build --base / --outDir dist-raiz",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@fontsource/ibm-plex-sans": "5.3.0",
+    "astro": "5.18.2",
+    "sharp": "0.34.5",
+    "three": "0.128.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
