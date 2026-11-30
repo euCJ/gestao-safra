@@ -1,0 +1,70 @@
+---
+import { Picture } from 'astro:assets';
+import loja from '../assets/fotos/loja.jpg';
+import fazenda from '../assets/fotos/fazenda.jpg';
+import peixes from '../assets/fotos/peixes.jpg';
+---
+<section class="publicos" aria-labelledby="h-pub">
+      <div class="wrap">
+        <div class="cabeca rv">
+          <p class="eyebrow">Para quem é</p>
+          <h2 id="h-pub">Para quem vende, produz <em>ou cria peixe.</em></h2>
+        </div>
+        <div class="pilha" id="pilha">
+          <article class="cartao c-balcao" style="--i:0">
+            <div>
+              <p class="mono">Balcão Agro</p>
+              <h3>A loja que vende o dia inteiro.</h3>
+              <p class="quem">Loja agropecuária, oficina de máquina e prestador de serviço agrícola.</p>
+              <ul><li>Caixa com turno, sangria e fechamento conferido</li><li>NFC-e, NF-e ou NFS-e direto da venda</li><li>Ordem de serviço com peça e mão de obra</li></ul>
+              <p class="plano-linha">A partir de <b class="num">R$ 74</b> por mês no plano anual</p>
+            </div>
+            <div class="cartao-foto"><Picture src={loja} formats={["avif", "webp"]} widths={[480, 720, 1000]} sizes="(max-width: 860px) 92vw, 540px" alt="Fachada de loja de sementes e produtos agrícolas" loading="lazy" decoding="async" /><span class="credito">Foto: Juan Gomez, Unsplash</span>
+              <div class="mini cupom" aria-label="Exemplo de cupom de venda">
+              <div class="tela-cab"><b>Caixa 1 · turno aberto</b><span>14:32</span></div>
+              <div class="linha-d"><span>Ração para peixe 32% · 25 kg</span><span>4 sc</span></div>
+              <div class="linha-d"><span>Sementes de soja · 40 kg</span><span>2 sc</span></div>
+              <div class="linha-d"><span>Calcário dolomítico</span><span>10 sc</span></div>
+              <div class="tot"><span>Total</span><span>R$ 1.186,00</span></div>
+              <span class="selo">NFC-e autorizada</span>
+            </div>
+            </div>
+          </article>
+          <article class="cartao c-fazenda" style="--i:1">
+            <div>
+              <p class="mono">Fazenda</p>
+              <h3>O custo real de cada saco de insumo.</h3>
+              <p class="quem">Produtor rural e agroindústria de grão, pecuária, fruticultura ou mandioca.</p>
+              <ul><li>Frete, seguro e impostos no custo do insumo</li><li>Um depósito por fazenda, com estoque separado</li><li>Razão, balancete, balanço, DRE e conciliação</li></ul>
+              <p class="plano-linha">A partir de <b class="num">R$ 240</b> por mês no plano anual</p>
+            </div>
+            <div class="cartao-foto"><Picture src={fazenda} formats={["avif", "webp"]} widths={[480, 720, 1000]} sizes="(max-width: 860px) 92vw, 540px" alt="Lavouras vistas de cima, com uma rodovia ao lado" loading="lazy" decoding="async" /><span class="credito">Foto: Bernd Dittrich, Unsplash</span>
+              <div class="mini" aria-label="Exemplo de compra pelo XML">
+              <div class="tela-cab"><b>Compra pelo XML</b><span>Agro Insumos Ltda.</span></div>
+              <div class="linha-d"><span>Adubo NPK 20-05-20 · preço da nota</span><b>R$ 82,00</b></div>
+              <div class="linha-d"><span>Frete e seguro rateados</span><b>R$ 4,90</b></div>
+              <div class="linha-d"><span>Custo real por saco</span><b class="ok">R$ 86,90</b></div>
+              <span class="selo">Entrou no depósito Fazenda Água Boa</span>
+            </div>
+            </div>
+          </article>
+          <article class="cartao c-peixe" style="--i:2">
+            <div>
+              <p class="mono">Piscicultura</p>
+              <h3>Do povoamento à venda, com o custo por quilo na tela.</h3>
+              <p class="quem">Para quem cria tambaqui, matrinxã, pirarucu ou tilápia.</p>
+              <ul><li>Ciclo por viveiro, com tabela de crescimento da espécie</li><li>Biometria, mortalidade e trato do dia</li><li>Ração puxada do estoque a cada trato</li></ul>
+              <p class="plano-linha">Módulo de <b class="num">R$ 249</b> por mês sobre qualquer plano. Já incluso no Agroindústria.</p>
+            </div>
+            <div class="cartao-foto"><Picture src={peixes} formats={["avif", "webp"]} widths={[480, 720, 1000]} sizes="(max-width: 860px) 92vw, 540px" alt="Peixes nadando em água verde, vistos de cima" loading="lazy" decoding="async" /><span class="credito">Foto: Dan Gold, Unsplash</span>
+              <div class="mini" aria-label="Exemplo do quadro de ciclos">
+              <div class="tela-cab"><b>Quadro dos ciclos</b><span>3 viveiros</span></div>
+              <div class="linha-d"><span>Viveiro 01 · Tambaqui</span><span class="fase-chip">Berçário</span></div>
+              <div class="linha-d"><span>Viveiro 03 · Matrinxã</span><span class="fase-chip">Engorda</span></div>
+              <div class="linha-d"><span>Viveiro 05 · Tambaqui</span><span class="fase-chip pronto">Pronto para venda</span></div>
+            </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>

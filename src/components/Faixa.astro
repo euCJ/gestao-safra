@@ -1,0 +1,12 @@
+---
+import { FAIXA } from '../data/faixa.js';
+const classe = (tom) => `pilula${tom ? ' p-' + tom : ''}`;
+---
+<div class="faixa" id="faixa" aria-label="O que o Gestão Safra cobre">
+  <div class="faixa-trilho">
+    {FAIXA.map((p) => <span class={classe(p.tom)}>{p.texto}{p.detalhe && <i> {p.detalhe}</i>}</span>)}
+    <span aria-hidden="true" style="display:contents">
+      {FAIXA.map((p) => <span class={classe(p.tom)}>{p.texto}{p.detalhe && <i> {p.detalhe}</i>}</span>)}
+    </span>
+  </div>
+</div>

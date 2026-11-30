@@ -1,0 +1,22 @@
+---
+import { FAQ } from '../data/faq.js';
+import { WHATSAPP } from '../data/planos.js';
+---
+<section class="duvidas" id="duvidas" aria-labelledby="h-duv">
+  <div class="wrap duvidas-grid">
+    <div class="cabeca">
+      <p class="eyebrow">Dúvidas</p>
+      <h2 id="h-duv">O que perguntam <em>antes de trocar.</em></h2>
+      <p>As respostas mais pedidas por quem vende, produz ou cria peixe.</p>
+      <a class="btn btn-linha" style="margin-top:28px" href={WHATSAPP} target="_blank" rel="noopener">Falar com a equipe</a>
+    </div>
+    <div class="faq" id="faq">
+      {FAQ.map(([pergunta, resposta], i) => (
+        <details>
+          <summary id={`faq-${i}`}><span>{pergunta}</span><span class="mais" aria-hidden="true"></span></summary>
+          <div class="resp"><p>{resposta}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

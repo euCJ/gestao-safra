@@ -1,0 +1,49 @@
+---
+import { PLANOS, MODULO_PISCICULTURA, GARANTIAS, WHATSAPP } from '../data/planos.js';
+const atrasos = ['0s', '.07s', '.12s'];
+---
+<section class="planos" id="planos" aria-labelledby="h-planos">
+  <div class="wrap">
+    <div class="planos-topo">
+      <div class="cabeca rv">
+        <p class="eyebrow">Planos e preços</p>
+        <h2 id="h-planos">Um plano para o tamanho <em>do seu negócio.</em></h2>
+        <p>O preço acompanha as notas que você emite por mês. Hectares não entram na conta.</p>
+      </div>
+      <div class="seg" id="seg" role="radiogroup" aria-label="Forma de cobrança" data-ciclo="anual">
+        <span class="seg-thumb" aria-hidden="true"></span>
+        <button type="button" role="radio" aria-checked="false" data-ciclo="mensal" id="cicloMensal">Mensal</button>
+        <button type="button" role="radio" aria-checked="true" data-ciclo="anual" id="cicloAnual">Anual <em>2 meses por nossa conta</em></button>
+      </div>
+    </div>
+    <div class="grade-planos">
+      {PLANOS.map((p, i) => (
+        <article class={`plano rv${p.destaque ? ' destaque' : ''}`} style={`--d:${atrasos[i] ?? '0s'}`}>
+          {p.selo && <span class="tag">{p.selo}</span>}
+          <h3>{p.nome}</h3>
+          <p class="para">{p.para}</p>
+          <div class="preco"><b data-m={p.mensal} data-a={p.anual}>{p.anual}</b><span>por mês</span></div>
+          <p class="preco-nota" data-m={p.notaMensal} data-a={p.notaAnual}>{p.notaAnual}</p>
+          <ul>
+            {p.itens.map((item) => (
+              <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>{item}</li>
+            ))}
+          </ul>
+          {p.destaque ? (
+            <a class="btn btn-liquid" href={WHATSAPP} target="_blank" rel="noopener"><span>Criar conta de teste</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a>
+          ) : (
+            <a class="btn btn-linha" href={WHATSAPP} target="_blank" rel="noopener">Testar por 30 dias</a>
+          )}
+        </article>
+      ))}
+    </div>
+    <div class="extra rv">
+      <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-4 7-5.5 11-4.5L20 4v8l-6-3.5C10 9.5 6.5 10 4 13Z" fill="#F0B429" /></svg></span>
+      <div><b>Piscicultura <span>{MODULO_PISCICULTURA.preco}</span></b><p>{MODULO_PISCICULTURA.texto}</p></div>
+      <a class="btn btn-linha btn-sm" href="#piscicultura">Ver o módulo</a>
+    </div>
+    <div class="garantias">
+      {GARANTIAS.map(([titulo, texto]) => <div><b>{titulo}</b>{texto}</div>)}
+    </div>
+  </div>
+</section>

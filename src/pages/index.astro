@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import LogoSimbolo from '../components/LogoSimbolo.astro';
+import Splash from '../components/Splash.astro';
+import Cabecalho from '../components/Cabecalho.astro';
+import Heroi from '../components/Heroi.astro';
+import Faixa from '../components/Faixa.astro';
+import Rotina from '../components/Rotina.astro';
+import ComoFunciona from '../components/ComoFunciona.astro';
+import Recursos from '../components/Recursos.astro';
+import Publicos from '../components/Publicos.astro';
+import Piscicultura from '../components/Piscicultura.astro';
+import Planos from '../components/Planos.astro';
+import Roraima from '../components/Roraima.astro';
+import Duvidas from '../components/Duvidas.astro';
+import Final from '../components/Final.astro';
+import Rodape from '../components/Rodape.astro';
+---
+<Base
+  titulo="Gestão Safra"
+  descricao="ERP para loja agropecuária, fazenda e piscicultura, com nota fiscal própria. Feito em Boa Vista, Roraima."
+>
+  <LogoSimbolo />
+  <Splash />
+  <div class="moldura" aria-hidden="true"></div>
+  <Cabecalho />
+  <main id="topo">
+    <Heroi />
+    <div class="folha">
+      <Faixa />
+      <Rotina />
+      <ComoFunciona />
+      <Recursos />
+      <Publicos />
+      <Piscicultura />
+      <Planos />
+      <Roraima />
+      <Duvidas />
+      <Final />
+    </div>
+  </main>
+  <Rodape />
+</Base>
+
+<script>
+  import '../scripts/splash.js';
+  import '../scripts/agua.js';
+  import '../scripts/pagina.js';
+</script>

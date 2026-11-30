@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import mao from '../assets/fotos/mao-iphone.jpg';
+---
+<section class="dark peixe" id="piscicultura" aria-labelledby="h-peixe">
+      <div class="wrap peixe-grid">
+        <div class="cabeca rv">
+          <p class="eyebrow">Piscicultura</p>
+          <h2 id="h-peixe">O tratador não precisa <em>de computador.</em></h2>
+          <p>Ele manda o trato, a biometria e a mortalidade pelo WhatsApp, e o agente lança no sistema com o acesso dele. A ração sai do estoque a cada trato e vira custo do ciclo.</p>
+          <div class="especies"><span>Tambaqui</span><span>Matrinxã</span><span>Pirarucu</span><span>Tilápia</span></div>
+          <ul class="peixe-lista">
+            <li>Tabelas de crescimento a partir da Embrapa</li>
+            <li>Biometria e mortalidade com causa</li>
+            <li>Trato do dia em gramas, do saco aberto</li>
+            <li>Quadro de berçário, engorda e pronto</li>
+            <li>Encomenda da peixaria reservando o peixe</li>
+            <li>Conversão, ganho diário e sobrevivência</li>
+          </ul>
+        </div>
+        <figure class="mao rv" id="mao">
+          <div class="mao-cena" id="maoCena">
+          <Image src={mao} class="mao-foto" widths={[600, 1000]} sizes="(max-width: 900px) 139vw, 722px" format="webp" quality={76} alt="Mão segurando um celular com a conversa do tratador com o agente do Gestão Safra" decoding="async" />
+          <div class="tela-cel" id="telaCel" aria-label="Conversa de demonstração com o agente no WhatsApp">
+            <div class="cel-status" aria-hidden="true"><span>06:16</span><span class="cel-ic"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity=".35"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="15" height="8" rx="2"/><rect x="24" y="4" width="1.6" height="4" rx=".8" opacity=".4"/></svg></span></div>
+            <div class="cel-cab"><span class="cel-voltar" aria-hidden="true">‹</span><span class="cel-av"><svg viewBox="0 0 1152 1152" aria-hidden="true"><use href="#logoSafra"/></svg></span><span><b>Agente Gestão Safra</b><small>online</small></span></div>
+            <ol class="conversa" id="conversa">
+              <li class="cel-dia" aria-hidden="true">Hoje</li>
+              <li class="msg eu">Trato do viveiro 3: 9 kg de ração 32%<time>06:12</time></li>
+              <li class="msg agente">Registrei 9 kg de ração 32% no ciclo Matrinxã do Viveiro 03, tirando do saco aberto. Restam 16 kg nele.<time>06:12</time></li>
+              <li class="msg eu">Quanto tenho de peixe no tanque 3?<time>06:14</time></li>
+              <li class="msg agente">Cerca de 770 kg, com peso médio de 412 g. O custo está em R$ 6,20 por kg.<time>06:14</time></li>
+              <li class="msg eu">Hoje morreram 4 no viveiro 3. Foi garça.<time>06:16</time></li>
+              <li class="msg agente">Anotei 4 baixas por predação (garça) no Viveiro 03. A sobrevivência do ciclo está em 93,5%.<time>06:16</time></li>
+              <li class="digitando" id="digitando" aria-hidden="true"><i></i><i></i><i></i></li>
+            </ol>
+            <div class="cel-input" aria-hidden="true"><span>Mensagem</span><i><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i></div>
+          </div>
+          <div class="mao-sobre" aria-hidden="true"><Image src={mao} class="mao-dedo" widths={[600, 1000]} sizes="(max-width: 900px) 139vw, 722px" format="webp" quality={76} alt="" /></div>
+          <Image src={mao} class="mao-notch" widths={[600, 1000]} sizes="(max-width: 900px) 139vw, 722px" format="webp" quality={76} alt="" aria-hidden="true" />
+          </div>
+        </figure>
+      </div>
+    </section>

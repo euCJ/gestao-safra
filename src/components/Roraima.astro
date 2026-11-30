@@ -1,0 +1,33 @@
+---
+import { Picture } from 'astro:assets';
+import lavrado from '../assets/fotos/lavrado.jpg';
+---
+<section class="roraima" aria-labelledby="h-rr">
+      <div class="wrap">
+        <div class="faixa-foto rv">
+          <Picture src={lavrado} formats={["avif", "webp"]} widths={[800, 1200, 1600]} sizes="(max-width: 1300px) 92vw, 1200px" alt="Campo aberto com palmeiras sob céu azul" loading="lazy" decoding="async" />
+          <span class="credito">Foto: Jaime Dantas, Unsplash</span>
+          <div class="dentro">
+            <p class="eyebrow">Feito em Roraima</p>
+            <h2 id="h-rr">Um sistema para o seu negócio <em>e uma equipe perto de você.</em></h2>
+          </div>
+        </div>
+        <div class="tres">
+          <div class="rv" style="--d:0s">
+            <h3>Equipe em Boa Vista</h3>
+            <p>O Gestão Safra é desenvolvido pela Digital Ventura. A equipe acompanha a configuração fiscal, o certificado digital e a migração dos seus cadastros.</p>
+            <ul><li>O escritório usa o navegador, e o campo usa o WhatsApp</li><li>Plano de contas e exercício prontos para o Simples</li><li>Estoque inicial por planilha e notas antigas importadas</li></ul>
+          </div>
+          <div class="rv" style="--d:.06s">
+            <h3>Reforma tributária</h3>
+            <p>O IBS e a CBS já saem na NFS-e, com a classificação escolhida pelo contador. Uma página mostra se a empresa está pronta para 2027 e simula o imposto de 2026 a 2033.</p>
+            <span class="chip">IBS e CBS na NFS-e</span>
+          </div>
+          <div class="rv" style="--d:.1s">
+            <h3>O que vem aí</h3>
+            <ul><li>Peso e preço por peixaria</li><li>Leitura de água e oxigênio pelo WhatsApp</li><li>Nota do peixe com isenção por espécie</li><li>Boleto e Pix do Banco Inter</li><li>Safra, talhão e custo por hectare</li></ul>
+            <p class="obs">Planejado, sem data fechada.</p>
+          </div>
+        </div>
+      </div>
+    </section>
