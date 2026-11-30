@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import mao from '../assets/fotos/mao-iphone.jpg';
+import quadroCiclos from '../assets/telas/pisc-quadro-de-ciclos.jpg';
+import monitoramento from '../assets/telas/pisc-monitoramento-3d.jpg';
 ---
 <section class="dark peixe" id="piscicultura" aria-labelledby="h-peixe">
       <div class="wrap peixe-grid">
@@ -14,7 +16,7 @@ import mao from '../assets/fotos/mao-iphone.jpg';
             <li>Biometria e mortalidade com causa</li>
             <li>Trato do dia em gramas, do saco aberto</li>
             <li>Quadro de berçário, engorda e pronto</li>
-            <li>Encomenda da peixaria reservando o peixe</li>
+            <li>Saco aberto no viveiro: quantos dias a ração ainda dura</li>
             <li>Conversão, ganho diário e sobrevivência</li>
           </ul>
         </div>
@@ -40,5 +42,19 @@ import mao from '../assets/fotos/mao-iphone.jpg';
           <Image src={mao} class="mao-notch" widths={[600, 1000]} sizes="(max-width: 900px) 139vw, 722px" format="webp" quality={76} alt="" aria-hidden="true" />
           </div>
         </figure>
+      </div>
+      <div class="wrap">
+        <div class="peixe-telas">
+          <figure class="peixe-tela rv" style="--d:0s">
+            <div class="tela-barra" aria-hidden="true"><i></i><i></i><i></i><span>Gestão Safra · <b>Piscicultura · Ciclos</b></span></div>
+            <div class="peixe-tela-img"><Image src={quadroCiclos} widths={[800, 1600]} sizes="(max-width: 760px) 92vw, 600px" format="webp" quality={80} alt="Tela real do quadro de ciclos: berçário, engorda, pronto para venda e encerrados" loading="lazy" decoding="async" /></div>
+            <figcaption><span><b>Quadro dos ciclos.</b> Berçário, engorda e pronto para venda. Arraste o cartão para transferir ou marcar como pronto.</span></figcaption>
+          </figure>
+          <figure class="peixe-tela rv" style="--d:.08s">
+            <div class="tela-barra" aria-hidden="true"><i></i><i></i><i></i><span>Gestão Safra · <b>Monitoramento da água</b></span></div>
+            <div class="peixe-tela-img"><Image src={monitoramento} widths={[800, 1600]} sizes="(max-width: 760px) 92vw, 600px" format="webp" quality={80} alt="Tela do monitoramento da água com o viveiro em 3D e as leituras de oxigênio, temperatura e amônia" loading="lazy" decoding="async" /></div>
+            <figcaption><span><b>Água de cada viveiro.</b> Oxigênio, temperatura, pH e amônia com faixa de atenção e crítica. Leitura parada nunca aparece como adequada.</span><span class="selo-breve">Em lançamento</span></figcaption>
+          </figure>
+        </div>
       </div>
     </section>

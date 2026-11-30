@@ -1,32 +1,98 @@
 ---
+import { Image } from 'astro:assets';
+import { AREAS, ICONES } from '../data/telas.js';
+import pdv from '../assets/telas/01-vendas-pdv.webp';
+import vendasLista from '../assets/telas/02-vendas-lista.webp';
+import faturas from '../assets/telas/03-compras-faturas.webp';
+import saldos from '../assets/telas/04-estoque-saldos.webp';
+import receber from '../assets/telas/05-financeiro-receber.webp';
+import pagar from '../assets/telas/06-financeiro-pagar.webp';
+import conciliacao from '../assets/telas/07-financeiro-conciliacao.webp';
+import notaAvulsa from '../assets/telas/08-fiscal-nota-avulsa.webp';
+import relVendas from '../assets/telas/10-relatorios-vendas.webp';
+import abc from '../assets/telas/12-relatorios-abc-xyz.webp';
+import extrato from '../assets/telas/14-integracoes-extrato.webp';
+import sefaz from '../assets/telas/15-integracoes-sefaz.webp';
+import painelCiclo from '../assets/telas/pisc-painel-do-ciclo.jpg';
+import quadroCiclos from '../assets/telas/pisc-quadro-de-ciclos.jpg';
+
+const TELAS = { pdv, vendasLista, faturas, saldos, receber, pagar, conciliacao, notaAvulsa, relVendas, abc, extrato, sefaz, painelCiclo, quadroCiclos };
+const larguras = (img) => [900, 1600, 2400].filter((w) => w <= img.width);
+const tamanhos = '(max-width: 1050px) 94vw, 820px';
 ---
 <section class="recursos" id="recursos" aria-labelledby="h-rec">
-      <div class="wrap">
-        <div class="sis-cab">
-          <div class="cabeca rv">
-            <p class="eyebrow">Recursos</p>
-            <h2 id="h-rec">Clique e veja <em>o sistema funcionando.</em></h2>
-            <p>Seis áreas no mesmo cadastro. Os números são de exemplo, as telas são as do sistema.</p>
-          </div>
-          <span class="sis-dica"><i></i>Escolha uma área no menu verde</span>
-        </div>
-        <div class="demo">
-          <div class="sis-janela">
-            <div class="sis-barra"><i></i><i></i><i></i><span>Gestão Safra · Loja Agro Boa Vista</span></div>
-            <div class="sis-corpo">
-              <div class="sis-lado" role="tablist" aria-label="Áreas do sistema" id="sisLado">
-                <span class="logo"><svg viewBox="0 0 1152 1152" aria-hidden="true"><use href="#logoSafra"/></svg>Gestão Safra</span>
+  <div class="wrap">
+    <div class="sis-cab">
+      <div class="cabeca rv">
+        <p class="eyebrow">Recursos</p>
+        <h2 id="h-rec">O sistema de verdade, <em>tela por tela.</em></h2>
+        <p>Telas reais do Gestão Safra, com dados de demonstração. Escolha uma área e veja onde está cada coisa.</p>
+      </div>
+      <span class="sis-dica"><i></i>As telas andam sozinhas. Clique numa nota para ir direto a ela.</span>
+    </div>
+
+    <div class="telas-abas" role="tablist" aria-label="Áreas do sistema">
+      {AREAS.map((a, i) => (
+        <button type="button" role="tab" id={`aba-${a.id}`} aria-controls={`painel-${a.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONES[a.icone]} />
+          {a.nome}
+        </button>
+      ))}
+    </div>
+
+    {AREAS.map((a, i) => (
+      <div class="tela-painel" id={`painel-${a.id}`} role="tabpanel" aria-labelledby={`aba-${a.id}`} hidden={i !== 0}>
+        <div class="tela-palco">
+          <div class="tela-janela">
+            <div class="tela-barra" aria-hidden="true"><i></i><i></i><i></i><span>Gestão Safra · <b class="tela-rotulo">{a.titulo}</b></span></div>
+            <div class="tela-vista">
+              <div class="tela-zoom">
+                <div class="tela-camada ativa" data-camada="0" data-rotulo={a.titulo}>
+                  <Image src={TELAS[a.tela]} widths={larguras(TELAS[a.tela])} sizes={tamanhos} format="webp" quality={82} alt={`Tela real do Gestão Safra: ${a.titulo}`} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" />
+                  {a.pontos.map((p, k) => (
+                    <span class="tela-ponto" data-k={k} data-x={p.x} data-y={p.y} style={`--x:${p.x}%;--y:${p.y}%`} aria-hidden="true">{k + 1}</span>
+                  ))}
+                </div>
+                {a.outras.map((o, k) => (
+                  <div class="tela-camada" data-camada={k + 1} data-rotulo={o.nome}>
+                    <Image src={TELAS[o.tela]} widths={larguras(TELAS[o.tela])} sizes={tamanhos} format="webp" quality={82} alt={`Tela real do Gestão Safra: ${o.nome}`} loading="lazy" decoding="async" />
+                  </div>
+                ))}
               </div>
-              <div class="sis-conteudo" id="sisConteudo" role="tabpanel" tabindex="0"></div>
+              <svg class="tela-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.6L10 19z" /></svg>
+              <span class="tela-clique" aria-hidden="true"></span>
             </div>
           </div>
-          <div class="sis-notas" id="sisNotas" aria-live="polite"></div>
-        </div>
-        <div class="diferenciais">
-          <div class="rv" style="--d:0s"><b>Nota própria no plano</b><p>De 300 a 4.000 documentos por mês, sem emissor por cima.</p></div>
-          <div class="rv" style="--d:.06s"><b>Custo real do insumo</b><p>Frete, seguro e impostos no custo, base da sugestão de preço.</p></div>
-          <div class="rv" style="--d:.1s"><b>O campo pelo WhatsApp</b><p>Trato, biometria e mortalidade lançados por mensagem.</p></div>
-          <div class="rv" style="--d:.13s"><b>Sem piso de área</b><p>O preço depende das notas emitidas. Hectares não entram na conta.</p></div>
+          <div class="tela-lado">
+            <ol class="tela-notas">
+              {a.pontos.map((p, k) => (
+                <li>
+                  <button type="button" class="tela-nota" data-k={k}>
+                    <span class="marca-n">{k + 1}</span>
+                    <span><b>{p.titulo}</b><span>{p.texto}</span></span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+            {a.outras.length > 0 && (
+              <div class="tela-outras">
+                <p>Outras telas desta área</p>
+                <div>
+                  <button type="button" class="tela-troca ativa" data-camada="0">{a.titulo.split(' · ')[1] ?? a.nome}</button>
+                  {a.outras.map((o, k) => <button type="button" class="tela-troca" data-camada={k + 1}>{o.nome}</button>)}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
-    </section>
+    ))}
+
+    <div class="diferenciais">
+      <div class="rv" style="--d:0s"><b>Nota própria no plano</b><p>De 300 a 4.000 documentos por mês, sem emissor por cima.</p></div>
+      <div class="rv" style="--d:.06s"><b>Custo real do insumo</b><p>Frete, seguro e impostos no custo, base da sugestão de preço.</p></div>
+      <div class="rv" style="--d:.1s"><b>O campo pelo WhatsApp</b><p>Trato, biometria e mortalidade lançados por mensagem.</p></div>
+      <div class="rv" style="--d:.13s"><b>Sem piso de área</b><p>O preço depende das notas emitidas. Hectares não entram na conta.</p></div>
+    </div>
+  </div>
+</section>

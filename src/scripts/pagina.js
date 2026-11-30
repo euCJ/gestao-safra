@@ -1,5 +1,4 @@
 import { menos, reduz, clamp, lerp, easeInOut, esc } from './util.js';
-import { AREAS, IC } from '../data/areas.js';
 import { heroi, ligar, desligar, medir, quadro, estaRodando } from './agua.js';
 
   /* =================== Revelação ao rolar (uma vez) =================== */
@@ -149,49 +148,100 @@ import { heroi, ligar, desligar, medir, quadro, estaRodando } from './agua.js';
   document.getElementById('repetirNota').addEventListener('click', tocarNota);
   addEventListener('resize', () => { medirTrilho(); const acesas = estacoes.filter(e => e.classList.contains('acesa')).length - 1; colocar(Math.max(0, acesas), false); });
 
-  /* =================== Recursos: o sistema para clicar =================== */
-  const sisLado = document.getElementById('sisLado'), sisConteudo = document.getElementById('sisConteudo'), sisNotas = document.getElementById('sisNotas');
-  const celula = v => {
-    if (!Array.isArray(v)) return v === 'Autorizada' ? `<span class="sis-chip">${esc(v)}</span>` : esc(v);
-    const [txt, tipo, n] = v;
-    const corpoCel = /^(Autorizada|Recusada|Enviando)/.test(txt) ? `<span class="sis-chip ${tipo}">${esc(txt)}</span>` : esc(txt);
-    return corpoCel + (n ? `<span class="marca-n">${n}</span>` : '');
-  };
-  function telaHTML(a) {
-    const kpis = a.kpis.map(([k, v], i) => `<div class="sis-kpi${a.id === 'peixe' && i === 3 ? ' forte' : ''}"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('');
-    const graf = a.grafico ? `<div class="mini-graf"><svg viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 85 C 120 80, 220 64, 330 46 S 500 12, 600 6" fill="none" stroke="#B9C3B5" stroke-width="1.5" stroke-dasharray="4 5" vector-effect="non-scaling-stroke"/><path d="M0 86 C 90 82, 170 72, 250 58 S 360 36, 400 30" fill="none" stroke="#2C7862" stroke-width="2.6" vector-effect="non-scaling-stroke"/></svg></div>` : '';
-    const th = a.cols.map((c, i) => `<th class="${i >= 2 ? 'r' : ''}${i === 1 ? ' esconde' : ''}">${esc(c)}</th>`).join('');
-    const tb = a.linhas.map(l => `<tr>${l.map((v, i) => `<td class="${i >= 2 ? 'r' : ''}${i === 1 ? ' esconde' : ''}">${celula(v)}</td>`).join('')}</tr>`).join('');
-    return `<div class="sis-topo"><div><b>${esc(a.titulo)}</b><small>${esc(a.sub)}</small></div><span class="sis-chip">Dados de exemplo</span></div>
-      <div class="sis-kpis">${kpis}</div>${graf}
-      <div class="tabela-wrap"><table class="tabela"><thead><tr>${th}</tr></thead><tbody>${tb}</tbody></table></div>`;
-  }
-  const notasHTML = a => a.notas.map(([t, p], i) => `<div class="sis-nota"><b><span class="marca-n">${i + 1}</span>${esc(t)}</b><p>${esc(p)}</p></div>`).join('');
-  const sisBotoes = AREAS.map((a, i) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'area-' + a.id; b.setAttribute('aria-controls', 'sisConteudo');
-    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[a.ic]}</svg>${esc(a.nome)}`;
-    b.addEventListener('click', () => escolherArea(i, true)); sisLado.appendChild(b); return b;
-  });
-  sisLado.addEventListener('keydown', e => {
-    const i = sisBotoes.indexOf(document.activeElement); if (i < 0) return;
-    let n = null;
-    if (['ArrowDown', 'ArrowRight'].includes(e.key)) n = (i + 1) % sisBotoes.length;
-    if (['ArrowUp', 'ArrowLeft'].includes(e.key)) n = (i - 1 + sisBotoes.length) % sisBotoes.length;
-    if (n !== null) { e.preventDefault(); sisBotoes[n].focus(); escolherArea(n, true); }
-  });
-  let areaAtual = -1;
-  function escolherArea(i, animar) {
-    if (i === areaAtual) return; areaAtual = i;
-    sisBotoes.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
-    sisConteudo.setAttribute('aria-labelledby', sisBotoes[i].id);
-    sisConteudo.innerHTML = telaHTML(AREAS[i]); sisNotas.innerHTML = notasHTML(AREAS[i]);
-    if (sisLado.scrollWidth > sisLado.clientWidth) sisLado.scrollTo({ left: sisBotoes[i].offsetLeft - 8, behavior: animar && !reduz() ? 'smooth' : 'auto' });
-    if (animar && !reduz()) [sisConteudo, sisNotas].forEach(el => { el.classList.remove('trocando'); void el.offsetWidth; el.classList.add('trocando'); });
-  }
-  escolherArea(4, false);
+  /* =================== Recursos: tour pelas telas reais =================== */
+  // O cursor vai até cada ponto, "clica" e a tela aproxima ali; a nota correspondente acende ao lado.
+  const ZOOM = 1.65, PASSO_MS = 4200;
+  const abasTelas = [...document.querySelectorAll('.telas-abas [role="tab"]')];
+  const paineisTelas = abasTelas.map((b) => document.getElementById(b.getAttribute('aria-controls')));
+  const tour = { painel: -1, ponto: 0, timer: null, visivel: false, livre: false, pausado: false };
 
-/* =================== Conversa do WhatsApp =================== */
+  function partes(p) {
+    const el = paineisTelas[p];
+    return {
+      el,
+      vista: el.querySelector('.tela-vista'),
+      zoom: el.querySelector('.tela-zoom'),
+      pontos: [...el.querySelectorAll('.tela-camada[data-camada="0"] .tela-ponto')],
+      notas: [...el.querySelectorAll('.tela-nota')],
+      camadas: [...el.querySelectorAll('.tela-camada')],
+      trocas: [...el.querySelectorAll('.tela-troca')],
+      clique: el.querySelector('.tela-clique'),
+      rotulo: el.querySelector('.tela-rotulo')
+    };
+  }
+  function afastar(P) { P.zoom.style.transform = 'scale(1)'; P.zoom.style.setProperty('--inv', 1); }
+  function irAoPonto(k, imediato) {
+    const P = partes(tour.painel);
+    if (!P.pontos.length) return;
+    tour.ponto = (k + P.pontos.length) % P.pontos.length;
+    const alvo = P.pontos[tour.ponto], x = +alvo.dataset.x, y = +alvo.dataset.y;
+    P.notas.forEach((n, i) => n.classList.toggle('ativa', i === tour.ponto));
+    P.pontos.forEach((n, i) => n.classList.toggle('ativo', i === tour.ponto));
+    P.vista.style.setProperty('--cx', x + '%'); P.vista.style.setProperty('--cy', y + '%');
+    if (reduz()) return;
+    afastar(P);
+    clearTimeout(tour.zoomT);
+    tour.zoomT = setTimeout(() => {
+      P.clique.classList.remove('vai'); void P.clique.offsetWidth; P.clique.classList.add('vai');
+      P.zoom.style.transformOrigin = `${x}% ${y}%`;
+      P.zoom.style.transform = `scale(${ZOOM})`;
+      P.zoom.style.setProperty('--inv', (1 / ZOOM).toFixed(3));
+    }, imediato ? 80 : 850);
+  }
+  function agendar() {
+    clearInterval(tour.timer);
+    if (reduz() || !tour.visivel || tour.livre || tour.pausado) return;
+    tour.timer = setInterval(() => irAoPonto(tour.ponto + 1), PASSO_MS);
+  }
+  function mostrarCamada(P, c) {
+    P.camadas.forEach((el) => el.classList.toggle('ativa', +el.dataset.camada === c));
+    P.trocas.forEach((el) => el.classList.toggle('ativa', +el.dataset.camada === c));
+    const cam = P.camadas.find((el) => +el.dataset.camada === c);
+    if (P.rotulo && cam) P.rotulo.textContent = cam.dataset.rotulo;
+    tour.livre = c !== 0;
+    P.vista.classList.toggle('livre', tour.livre);
+    P.notas.forEach((n) => n.classList.toggle('ativa', false));
+    afastar(P);
+    if (!tour.livre) irAoPonto(0, true);
+    agendar();
+  }
+  function escolherPainel(i, animar) {
+    if (i === tour.painel && !animar) return;
+    abasTelas.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
+    paineisTelas.forEach((p, k) => { p.hidden = k !== i; });
+    tour.painel = i;
+    const P = partes(i);
+    if (animar && !reduz()) { P.el.classList.remove('entra'); void P.el.offsetWidth; P.el.classList.add('entra'); }
+    if (P.trocas.length) mostrarCamada(P, 0); else { tour.livre = false; P.vista.classList.remove('livre'); irAoPonto(0, true); agendar(); }
+    const aba = abasTelas[i];
+    if (aba.parentElement.scrollWidth > aba.parentElement.clientWidth) aba.parentElement.scrollTo({ left: aba.offsetLeft - 12, behavior: reduz() ? 'auto' : 'smooth' });
+  }
+  abasTelas.forEach((b, i) => b.addEventListener('click', () => escolherPainel(i, true)));
+  abasTelas[0]?.parentElement.addEventListener('keydown', (e) => {
+    const i = abasTelas.indexOf(document.activeElement); if (i < 0) return;
+    let n = null;
+    if (e.key === 'ArrowRight') n = (i + 1) % abasTelas.length;
+    if (e.key === 'ArrowLeft') n = (i - 1 + abasTelas.length) % abasTelas.length;
+    if (n !== null) { e.preventDefault(); abasTelas[n].focus(); escolherPainel(n, true); }
+  });
+  paineisTelas.forEach((el, i) => {
+    el.querySelectorAll('.tela-nota').forEach((n) => n.addEventListener('click', () => {
+      const P = partes(i);
+      if (tour.livre && P.trocas.length) mostrarCamada(P, 0);
+      irAoPonto(+n.dataset.k, true); agendar();
+    }));
+    el.querySelectorAll('.tela-troca').forEach((t) => t.addEventListener('click', () => mostrarCamada(partes(i), +t.dataset.camada)));
+    const vista = el.querySelector('.tela-vista');
+    vista.addEventListener('pointerenter', () => { tour.pausado = true; agendar(); });
+    vista.addEventListener('pointerleave', () => { tour.pausado = false; agendar(); });
+  });
+  if (abasTelas.length) {
+    new IntersectionObserver((es) => { tour.visivel = es[0].isIntersecting; agendar(); }, { threshold: 0.35 })
+      .observe(document.querySelector('.telas-abas').parentElement);
+    escolherPainel(0, false);
+  }
+
+  /* =================== Conversa do WhatsApp =================== */
   const msgs = [...document.querySelectorAll('#conversa .msg')];
   const digitando = document.getElementById('digitando');
   let zapTimers = [];

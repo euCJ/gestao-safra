@@ -603,6 +603,70 @@ h1,h2,h3{font-variation-settings:normal}
 .onda{transform-box:view-box}
 .rodape{border-top:0}
 
+/* ---------- Recursos: tour pelas telas reais ---------- */
+.telas-abas{display:flex;gap:6px;flex-wrap:wrap;margin-top:40px;padding:6px;border-radius:16px;background:var(--papel-2);width:fit-content;max-width:100%}
+.telas-abas button{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:10px 14px;border-radius:11px;font:500 14px var(--f-texto);color:var(--tinta-2);cursor:pointer;white-space:nowrap;transition:background-color .2s ease,color .2s ease,box-shadow .2s ease}
+.telas-abas button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.telas-abas button[aria-selected="true"]{background:#fff;color:var(--tinta);box-shadow:0 6px 18px -10px rgba(18,36,27,.45)}
+@media (hover:hover) and (pointer:fine){ .telas-abas button:hover{color:var(--tinta)} }
+.tela-painel{margin-top:20px}
+.tela-painel.entra{animation:subir .5s var(--ease-out) both}
+.tela-palco{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.tela-janela{border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 40px 80px -45px rgba(18,36,27,.55),0 0 0 1px var(--linha)}
+.tela-barra{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;background:#F2F3EE;border-bottom:1px solid var(--linha);font-size:12.5px;color:var(--tinta-3)}
+.tela-barra i{width:10px;height:10px;border-radius:50%;background:var(--papel-3)}
+.tela-barra span{margin-left:12px;padding:4px 12px;border-radius:7px;background:#fff;box-shadow:0 0 0 1px var(--linha);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%}
+.tela-barra b{font-weight:600;color:var(--tinta)}
+.tela-vista{position:relative;overflow:hidden;aspect-ratio:16/10;background:#0B1D33}
+.tela-zoom{display:grid;width:100%;height:100%;transform-origin:50% 50%;transition:transform .95s var(--ease-in-out);--inv:1}
+.tela-camada{grid-area:1/1;position:relative;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+.tela-camada.ativa{opacity:1;visibility:visible;transition:opacity .35s ease}
+.tela-camada img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.tela-ponto{position:absolute;left:var(--x);top:var(--y);width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--milho);color:var(--tinta);font:700 12px/26px var(--f-texto);text-align:center;box-shadow:0 0 0 4px rgba(240,180,41,.3),0 6px 16px -6px rgba(0,0,0,.5);transform:scale(var(--inv));transition:transform .95s var(--ease-in-out),opacity .3s ease;opacity:.92}
+.tela-ponto::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--milho);opacity:0}
+.tela-ponto.ativo::after{animation:ponto-onda 1.6s var(--ease-out) infinite}
+@keyframes ponto-onda{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.4);opacity:0}}
+.tela-cursor{position:absolute;left:var(--cx,60%);top:var(--cy,60%);margin:-3px 0 0 -5px;width:26px;height:26px;fill:#fff;stroke:#0B1D33;stroke-width:1.4;stroke-linejoin:round;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));transition:left .8s var(--ease-in-out),top .8s var(--ease-in-out),opacity .3s ease;pointer-events:none;z-index:3}
+.tela-vista.livre .tela-cursor{opacity:0}
+.tela-clique{position:absolute;left:var(--cx,60%);top:var(--cy,60%);width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:rgba(240,180,41,.45);opacity:0;pointer-events:none;z-index:2}
+.tela-clique.vai{animation:clique .6s var(--ease-out)}
+@keyframes clique{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(1.6)}}
+.tela-lado{display:grid;gap:14px}
+.tela-notas{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tela-nota{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:0;cursor:pointer;padding:14px 16px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--linha);font:inherit;color:var(--tinta);transition:box-shadow .25s ease,background-color .25s ease,transform .25s var(--ease-out)}
+.tela-nota .marca-n{margin:2px 0 0;flex-shrink:0;background:var(--papel-2);transition:background-color .25s ease}
+.tela-nota b{display:block;font-size:14.5px;font-weight:600}
+.tela-nota span span{display:block;margin-top:4px;font-size:13.5px;color:var(--tinta-2);line-height:1.45}
+.tela-nota.ativa{box-shadow:0 0 0 1.5px var(--agua),0 14px 30px -18px rgba(18,36,27,.45)}
+.tela-nota.ativa .marca-n{background:var(--milho)}
+@media (hover:hover) and (pointer:fine){ .tela-nota:hover{box-shadow:0 0 0 1.5px var(--papel-3)} .tela-nota.ativa:hover{box-shadow:0 0 0 1.5px var(--agua),0 14px 30px -18px rgba(18,36,27,.45)} }
+.tela-outras p{font-size:12px;font-family:var(--f-dado);letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-3)}
+.tela-outras div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tela-troca{border:0;cursor:pointer;padding:8px 12px;border-radius:10px;background:var(--papel-2);font:500 13px var(--f-texto);color:var(--tinta-2);transition:background-color .2s ease,color .2s ease}
+.tela-troca.ativa{background:var(--tinta);color:var(--claro)}
+@media (max-width:1050px){ .tela-palco{grid-template-columns:1fr} .tela-notas{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:760px){
+  .telas-abas{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}
+  .tela-notas{grid-template-columns:1fr}
+  .tela-ponto{width:20px;height:20px;margin:-10px 0 0 -10px;font-size:10px;line-height:20px}
+  .tela-cursor{width:20px;height:20px}
+}
+
+/* ---------- Piscicultura: telas reais ---------- */
+.peixe-telas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:56px}
+.peixe-tela{margin:0;border-radius:16px;overflow:hidden;background:#0A2119;box-shadow:0 0 0 1px var(--linha-escura),0 30px 60px -35px rgba(0,0,0,.7)}
+.peixe-tela .tela-barra{background:#10291F;border-color:var(--linha-escura);color:var(--claro-3)}
+.peixe-tela .tela-barra i{background:#244236}
+.peixe-tela .tela-barra span{background:#0A2119;box-shadow:0 0 0 1px var(--linha-escura);color:var(--claro-2)}
+.peixe-tela .tela-barra b{color:var(--claro)}
+.peixe-tela-img{position:relative;aspect-ratio:16/10;overflow:hidden}
+.peixe-tela-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform 1.6s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){ .peixe-tela:hover .peixe-tela-img img{transform:scale(1.06)} }
+.peixe-tela figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;font-size:14px;color:#C4D0C5}
+.peixe-tela figcaption b{color:var(--claro);font-weight:600}
+.selo-breve{flex-shrink:0;padding:4px 10px;border-radius:999px;background:rgba(240,180,41,.18);color:var(--milho-2);font:600 11.5px var(--f-texto)}
+@media (max-width:760px){ .peixe-telas{grid-template-columns:1fr} }
+
 /* ---------- Menos movimento ---------- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -622,5 +686,8 @@ h1,h2,h3{font-variation-settings:normal}
   .msg.entra{animation:fade .2s ease both}
   .digitando i{animation:none}
   .aba-ind,.seg-thumb{transition:none}
+  .tela-zoom,.tela-ponto,.tela-cursor{transition:none}
+  .tela-ponto.ativo::after{animation:none}
+  .peixe-tela-img img{transition:none}
   .topo,.topo-in,.marca svg{transition:none}
 }
