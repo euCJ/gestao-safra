@@ -135,17 +135,30 @@ import { heroi, ligar, desligar, medir, quadro, estaRodando } from './agua.js';
       if (!reduz()) st.animate([{ opacity: 0, filter: 'blur(2px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 220, easing: 'ease-out' });
     }, animar ? 380 : 0);
   }
-  let timers = [];
-  function tocarNota() {
-    timers.forEach(clearTimeout); timers = [];
+  // Loop: a nota anda pelas 4 etapas, segura no fim, volta ao começo e repete enquanto a seção está na tela.
+  const PASSO_NOTA = 1150, SEGURA_FIM = 2600, VOLTA_MS = 520;
+  let timers = [], notaVisivel = false;
+  const limparNota = () => { timers.forEach(clearTimeout); timers = []; };
+  function cicloNota() {
+    limparNota();
     if (reduz()) { colocar(3, false); return; }
     colocar(0, false);
-    [1, 2, 3].forEach((i, k) => timers.push(setTimeout(() => colocar(i, true), 700 + k * 1150)));
+    doc.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
+    [1, 2, 3].forEach((i, k) => timers.push(setTimeout(() => colocar(i, true), 900 + k * PASSO_NOTA)));
+    const fim = 900 + 2 * PASSO_NOTA + 620 + SEGURA_FIM;
+    timers.push(setTimeout(() => {
+      doc.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' });
+      lCh.animate([{ transform: getComputedStyle(lCh).transform }, { transform: vertical() ? 'scaleY(0)' : 'scaleX(0)' }], { duration: VOLTA_MS, easing: 'cubic-bezier(.77,0,.175,1)', fill: 'forwards' });
+      estacoes.forEach((e, k) => e.classList.toggle('acesa', k === 0));
+    }, fim));
+    timers.push(setTimeout(() => { if (notaVisivel) cicloNota(); }, fim + VOLTA_MS + 80));
   }
   medirTrilho(); colocar(0, false);
-  const obsTrilho = new IntersectionObserver(es => { if (es[0].isIntersecting) { tocarNota(); obsTrilho.disconnect(); } }, { threshold: .55 });
-  obsTrilho.observe(trilho);
-  document.getElementById('repetirNota').addEventListener('click', tocarNota);
+  new IntersectionObserver(es => {
+    const v = es[0].isIntersecting;
+    if (v && !notaVisivel) { notaVisivel = true; cicloNota(); }
+    else if (!v && notaVisivel) { notaVisivel = false; limparNota(); }
+  }, { threshold: .35 }).observe(trilho);
   addEventListener('resize', () => { medirTrilho(); const acesas = estacoes.filter(e => e.classList.contains('acesa')).length - 1; colocar(Math.max(0, acesas), false); });
 
   /* =================== Recursos: tour pelas telas reais =================== */
