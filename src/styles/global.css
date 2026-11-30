@@ -297,7 +297,8 @@ section{scroll-margin-top:96px}
 /* ---------- Recursos: o sistema para clicar ---------- */
 .recursos{padding:120px 0 40px}
 .sis-cab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
-.sis-dica{font-size:13px;color:var(--tinta-3);display:flex;gap:8px;align-items:center;white-space:nowrap}
+.sis-dica{font-size:13px;color:var(--tinta-3);display:flex;gap:8px;align-items:center;max-width:300px;line-height:1.4}
+.sis-dica i{flex-shrink:0}
 .sis-dica i{width:8px;height:8px;border-radius:50%;background:var(--milho);box-shadow:0 0 0 4px rgba(240,180,41,.25)}
 .demo{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;margin-top:44px;align-items:start}
 .sis-janela{border-radius:16px;background:#fff;box-shadow:0 30px 70px -40px rgba(18,36,27,.5),0 0 0 1px var(--linha);overflow:hidden}
