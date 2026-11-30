@@ -1260,6 +1260,8 @@ h1,h2,h3{font-variation-settings:normal}
   const t0 = performance.now();
   const peixes = [], racao = [], gotas = [], folhas = [];
   const mouse = { x: -999, y: -999, vx: 0, vy: 0, t: 0 };
+  const PASSO_SIM = 1 / 120; let simAcc = 0;
+  const ultimaGota = { x: -999, y: -999 };
 
   // ---- WebGL: simulação da lâmina d'água (altura e velocidade) ----
   let glOk = false;
@@ -1599,8 +1601,14 @@ void main(){
     peixes.slice().sort((a, b) => b.prof - a.prof).forEach(desenharPeixe);
     fx.clearRect(0, 0, W, H);
     if (glOk) {
-      const lote = gotas.splice(0, gotas.length);
-      passoSim(lote.slice(0, 8)); passoSim(lote.slice(8, 16));
+      // passo fixo: 120 passos por segundo em qualquer tela (60, 90, 120 ou 144 Hz)
+      simAcc = Math.min(simAcc + dt, 1 / 15);
+      let passos = 0;
+      while (simAcc >= PASSO_SIM && passos < 6) {
+        passoSim(passos === 0 ? gotas.splice(0, 8) : passos === 1 ? gotas.splice(0, 8) : []);
+        simAcc -= PASSO_SIM; passos++;
+      }
+      if (gotas.length > 24) gotas.splice(0, gotas.length - 24);
       renderGL(t);
     } else {
       gotas.length = 0;
@@ -1609,7 +1617,7 @@ void main(){
     desenharSuperficie(t);
   }
   function laco(agora) { if (!rodando) return; quadro(agora); requestAnimationFrame(laco); }
-  function ligar() { if (rodando || reduz()) return; rodando = true; ultimo = 0; requestAnimationFrame(laco); }
+  function ligar() { if (rodando || reduz()) return; rodando = true; ultimo = 0; simAcc = 0; requestAnimationFrame(laco); }
   function desligar() { rodando = false; }
 
   heroi.addEventListener('pointermove', e => {
@@ -1618,8 +1626,10 @@ void main(){
     if (mouse.t && dtm < 200 && dtm > 0) { mouse.vx = (x - mouse.x) / dtm * 1000; mouse.vy = (y - mouse.y) / dtm * 1000; } else { mouse.vx = mouse.vy = 0; }
     mouse.x = x; mouse.y = y; mouse.t = agora;
     if (e.pointerType === 'mouse' && !reduz()) {
-      const v = Math.hypot(mouse.vx, mouse.vy);
-      if (v > 30) gotas.push([x / W, 1 - y / H, .03, -Math.min(.05, .006 + v / 26000)]);
+      // uma gota a cada 12 px percorridos, com força pelo trecho andado: igual em qualquer taxa de eventos
+      const d = Math.hypot(x - ultimaGota.x, y - ultimaGota.y);
+      if (d > 60) { ultimaGota.x = x; ultimaGota.y = y; }
+      else if (d >= 12) { gotas.push([x / W, 1 - y / H, .028, -Math.min(.04, .006 + d / 800)]); ultimaGota.x = x; ultimaGota.y = y; }
     }
   });
   heroi.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
